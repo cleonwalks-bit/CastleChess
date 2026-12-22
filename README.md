@@ -1,132 +1,116 @@
-Chess Club Tournament Manager
-Overview
-This application was developed as part of the OpenClassrooms Application Developer Skills Bootcamp.
+Starter Code - OpenClassrooms WPS | P3
 
-The Chess Club Tournament Manager is a console-based Python application that allows a chess club to manage players and organize chess tournaments. Data is stored in JSON files so that tournaments, clubs, and player information can be saved and reopened later.
+This repository contains the work that has been done so far on the chess tournament program.
 
-The application supports:
+Data files
 
-Creating and managing chess clubs
-Creating tournaments
-Opening existing tournaments
-Registering players in tournaments
-Entering match results
-Advancing tournament rounds
-Tracking scores and standings
-Generating reports
-Saving and loading tournament data
-Installing the Application
-Python 3 must be installed on the computer before running the application.
+There are data files provided:
 
-To install the project dependencies, open a command prompt in the project directory and run:
+- JSON files for the chess clubs of Springfield and Cornville
+- JSON files for two tournaments: one completed, and one in progress
+- JSON files used to store tournament data created through the application
 
-pip install -r requirements.txt
-Running the Application
-Open a command prompt in the project directory.
+Models
 
-Start the application using:
+This package contains the models already defined by the application:
 
-python view_tournament.py
-The main menu will be displayed.
+* Player is a class that represents a chess player
+* Club is a class that represents a chess club (including Players)
+* ClubManager is a manager class that allows management of all clubs (and creation of new clubs)
+* Tournament is a class that represents a chess tournament
 
-From the menu you can:
+Tournament Management
 
-Create a tournament
-Open an existing tournament
-View tournament information
-Register players
-Enter match results
-Advance to the next round
-Generate reports
-Exit the application
-Creating a Tournament
-Select option 1 from the Tournament Menu.
+The application now includes tournament management functionality.
 
-You will be prompted to enter:
+Users can:
 
-Tournament name
-Venue
-Start date
-End date
-Once created, the tournament is automatically saved in the data/tournaments directory.
+* Create tournaments
+* Open tournaments
+* Close tournaments
+* View tournament information
+* Register players
+* Enter match results
+* Advance tournament rounds
+* Generate tournament reports
+* View tournament standings
 
-Opening a Tournament
-Select option 2 from the Tournament Menu.
+Tournament Files
 
-A list of available tournaments will be displayed.
+Tournament data is stored in JSON format.
 
-Choose the tournament you would like to open by entering its number.
+Active tournaments are saved using the following format:
 
-Registering Players
-A tournament must be opened before players can be registered.
+- tournament-name-in-progress.json
 
-Select option 4 from the Tournament Menu.
+Completed tournaments are automatically renamed to:
 
-Players may be searched and registered using:
+- tournament-name-completed.json
 
-Player name
-Chess ID
-Registered players are added to the current tournament.
+Tournament Features
 
-Playing Tournament Rounds
-Once enough players have been registered, select:
+The tournament system supports:
 
-6. Advance To Next Round
-The first round will be generated automatically.
+* Player registration by name
+* Player registration by Chess ID
+* Prevention of duplicate player registration
+* Round pairing generation
+* Prevention of repeat pairings when possible
+* Match result entry
+* Win, loss, and tie scoring
+* Automatic standings calculation
+* Tournament completion tracking
+* Tournament persistence through JSON files
 
-Players are paired and matches are created.
+Tournament Programs
 
-Entering Match Results
-Select:
+The tournament functionality is implemented through the following files:
 
-5. Enter Match Result
-Choose a match and enter the results.
+* tournament.py
+* search_player.py
+* view_tournament.py
 
-Supported results include:
+Screens
 
-Player 1 wins
-Player 2 wins
-Draw
-After all results for the current round have been entered, the next round can be generated.
+This package contains classes that are used by the application to display information from the models on the screen.
 
-Completing a Tournament
-Continue entering match results and advancing rounds until all tournament rounds have been completed.
+Each screen returns a Command instance (the action to be carried out).
 
-Once the final round is completed:
+Commands
 
-The tournament is marked as completed.
-Tournament data is saved automatically.
-The tournament remains available for future viewing and reporting.
-Data Storage
-Application data is stored as JSON files.
+This package contains "commands" - instances of classes that are used to perform operations from the program.
 
-The following directories contain the application data:
+Commands follow a template pattern. They must define the execute method.
 
-data/clubs
-data/players
-data/tournaments
-The application automatically saves changes as data is entered.
+When executed, a command returns a context.
 
-Generating a Flake8 Report
-To verify the project meets coding standards, run:
+Main Application
 
-python -m flake8 --max-line-length=119
-If no output is returned, the project contains no Flake8 violations.
+The original application is controlled by manage_clubs.py. Based on the current Context instance, it instantiates the screens and runs them. The command returned by the screen is then executed to obtain the next context.
 
-To generate an HTML report, run:
+The tournament management application is controlled by view_tournament.py.
 
-python -m flake8 --max-line-length=119 --format=html --htmldir=flake8_report
-This creates a folder named:
+Tournament Menu
 
-flake8_report
-The report can be opened by opening:
+1. Create Tournament
+2. Open Tournament
+3. Close Tournament
+4. View Tournament
+5. Register Player
+6. Enter Match Result
+7. Advance To Next Round
+8. Generate Report
+0. Exit
 
-flake8_report/index.html
-A successful report should display:
+Tournament Workflow
 
-✓ All good!
-No flake8 errors found in 26 files scanned.
-Author
-Cleon Walker
+1. Create a tournament.
+2. Open the tournament.
+3. Register players.
+4. Advance to the first round.
+5. Enter match results.
+6. Advance through each tournament round.
+7. Generate reports and standings.
+8. Complete the tournament.
 
-OpenClassrooms Application Developer Skills Bootcamp
+The main application is an infinite loop and stops when the user chooses to exit the program.
